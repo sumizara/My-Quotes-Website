@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sumiya's Quotes</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(145deg, #fff5f7 0%, #ffe6ec 100%);
+            padding: 2rem;
+            color: #5e4b56;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        h1 {
+            text-align: center;
+            font-size: 2rem;
+            color: #d97a9c;
+            margin-bottom: 0.5rem;
+        }
+        .sub {
+            text-align: center;
+            margin-bottom: 2rem;
+            color: #b38b9a;
+        }
+        .quote-card {
+            background: white;
+            border-radius: 24px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.2s;
+        }
+        .quote-card:hover {
+            transform: translateY(-3px);
+        }
+        .quote-text {
+            font-size: 1.2rem;
+            font-style: italic;
+            margin-bottom: 0.5rem;
+            color: #2c3e50;
+        }
+        .quote-author {
+            font-weight: bold;
+            color: #d97a9c;
+            margin-bottom: 0.5rem;
+        }
+        .quote-tags {
+            font-size: 0.8rem;
+            color: #b38b9a;
+        }
+        footer {
+            text-align: center;
+            margin-top: 2rem;
+            font-size: 0.9rem;
+            color: #b38b9a;
+            border-top: 1px solid #f9c7d6;
+            padding-top: 1rem;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>✨ Sumiya's Quotes Collection ✨</h1>
+    <div class="sub">Words to inspire and uplift</div>
+
+    <div id="quotes-container"></div>
+
+    <footer>
+        <p>Made with ❤️ by Sumiya Zahra</p>
+    </footer>
+</div>
+
+<script>
+    // Quotes data (you can replace with your full CSV data)
+    const quotes = [
+        { text: "“The world as we have created it is a process of our thinking. It cannot be changed without changing our thinking.”", author: "Albert Einstein", tags: ["change", "thinking"] },
+        { text: "“It is our choices, Harry, that show what we truly are, far more than our abilities.”", author: "J.K. Rowling", tags: ["abilities", "choices"] },
+        { text: "“There are only two ways to live your life. One is as though nothing is a miracle. The other is as though everything is a miracle.”", author: "Albert Einstein", tags: ["inspirational", "life", "miracles"] },
+        { text: "“The person, be it gentleman or lady, who has not pleasure in a good novel, must be intolerably stupid.”", author: "Jane Austen", tags: ["books", "classic", "humor"] }
+    ];
+
+    const container = document.getElementById('quotes-container');
+
+    quotes.forEach(quote => {
+        const card = document.createElement('div');
+        card.className = 'quote-card';
+        card.innerHTML = `
+            <div class="quote-text">${quote.text}</div>
+            <div class="quote-author">— ${quote.author}</div>
+            <div class="quote-tags">Tags: ${quote.tags.join(', ')}</div>
+        `;
+        container.appendChild(card);
+    });
+</script>
+</body>
+</html>
